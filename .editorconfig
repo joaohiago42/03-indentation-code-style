@@ -1,0 +1,50 @@
+# ============================================================
+# .editorconfig — Exemplo de configuração para projetos C#
+# ============================================================
+# Este arquivo padroniza automaticamente o estilo do código.
+# IDEs como Visual Studio, VS Code e Rider leem este arquivo
+# e aplicam as regras ao formatar (Ctrl+K, Ctrl+D / Alt+Shift+F).
+#
+# Referência real: trackit-mxt-shared usa .editorconfig
+# para forçar file-scoped namespaces e indentação de 4 espaços.
+
+root = true
+
+# Regras globais (todos os arquivos)
+[*]
+indent_style = space
+indent_size = 4
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# Regras específicas para C#
+[*.cs]
+# Indentação
+tab_width = 4
+indent_size = 4
+
+# Namespaces file-scoped (C# 10+)
+# Elimina 1 nível de indentação desnecessário
+csharp_style_namespace_declarations = file_scoped:warning
+
+# Chaves (Allman style — sempre na linha nova)
+csharp_new_line_before_open_brace = all
+
+# Espaçamento
+csharp_space_after_cast = true
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_around_binary_operators = before_and_after
+
+# Organização de usings
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+
+# Regras para Markdown
+[*.md]
+trim_trailing_whitespace = false
+
+# Regras para JSON (configs, appsettings)
+[*.json]
+indent_size = 2
